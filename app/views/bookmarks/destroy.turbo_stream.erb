@@ -1,0 +1,7 @@
+<%= turbo_stream.replace "unbookmark-button-for-board-#{@board.id}" do %>								
+  <%= render 'boards/bookmark', board: @board %>								
+<% end %>		
+
+<%= turbo_stream.update "flash-messages" do %>
+  <%= render 'shared/flash_message' %>
+<% end %>
