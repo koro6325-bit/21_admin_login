@@ -1,0 +1,24 @@
+<% if @comment.errors.present? %>
+  <%= turbo_stream.replace "comment-form" do %>
+    <%= render 'comments/form', comment: @comment, board: @comment.board %>
+  <% end %>
+  
+  <%# ★【追加】エラー時の「コメントを作成出来ませんでした」を画面に表示する %>
+  <%= turbo_stream.update "flash-messages" do %>
+    <%= render 'shared/flash_message' %>
+  <% end %>
+
+<% else %>
+  <%= turbo_stream.prepend "table-comment" do %>
+    <%= render 'comments/comment', comment: @comment %>
+  <% end %>
+  <%= turbo_stream.replace "comment-form" do %>
+    <%= render 'comments/form', comment: Comment.new, board: @comment.board %>
+  <% end %>
+  
+  <%# ★【追加】成功時の「コメントを作成しました」を画面に表示する %>
+  <%= turbo_stream.update "flash-messages" do %>
+    <%= render 'shared/flash_message' %>
+  <% end %>
+<% end %>
+									
