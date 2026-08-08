@@ -1,6 +1,6 @@
 class BoardsController < ApplicationController
   def index
-    @boards = Board.includes(:user)
+    @boards = Board.includes(:user).order(created_at: :desc).page(params[:page]).per(20)
   end
 
   def new
@@ -45,10 +45,11 @@ class BoardsController < ApplicationController
 
   # ルーティングから直接呼ばれるアクションなので、privateより上に書く！
   def bookmarks
-    @bookmark_boards = current_user.bookmark_boards.includes(:user).order(created_at: :desc)
+    @bookmark_boards = current_user.bookmark_boards.includes(:user).order(created_at: :desc).page(params[:page]).per(20)
   end
 
   private
+
 
   def board_params
     params.require(:board).permit(:title, :body, :board_image, :board_image_cache)
