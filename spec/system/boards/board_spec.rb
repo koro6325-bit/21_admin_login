@@ -53,7 +53,7 @@ RSpec.describe '掲示板', type: :system do
           end
         end
         context '20件以下の場合' do
-          let!(:boards) { create_list(:board, 20, user: user) } # 修正
+          let!(:boards) { create_list(:board, 20) }
           it 'ページングが表示されないこと' do
             login_as(user)
             visit boards_path
@@ -62,7 +62,7 @@ RSpec.describe '掲示板', type: :system do
         end
 
         context '21件以上ある場合' do
-          let!(:boards) { create_list(:board, 21, user: user) } # 修正
+          let!(:boards) { create_list(:board, 21) }
           it 'ページングが表示されること' do
             login_as(user)
             visit boards_path

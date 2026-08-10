@@ -1,6 +1,7 @@
 class BoardsController < ApplicationController
   def index
-    @boards = Board.includes(:user).order(created_at: :desc).page(params[:page]).per(20)
+   @q = Board.ransack(params[:q])
+   @boards = @q.result(distinct: true).page(params[:page]).per(20)
   end
 
   def new
@@ -45,8 +46,11 @@ class BoardsController < ApplicationController
 
   # ルーティングから直接呼ばれるアクションなので、privateより上に書く！
   def bookmarks
-    @bookmark_boards = current_user.bookmark_boards.includes(:user).order(created_at: :desc).page(params[:page]).per(20)
+  # current_user.bookmark_boards に修正（※アソシエーション名に合わせてください）
+   @q = current_user.bookmark_boards.ransack(params[:q])
+   @bookmark_boards = @q.result(distinct: true).page(params[:page]).per(20)
   end
+
 
   private
 
