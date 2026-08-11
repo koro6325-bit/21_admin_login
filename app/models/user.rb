@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  # この行を追加（avatarカラムにAvatarUploaderを紐づける設定）
+  mount_uploader :avatar, AvatarUploader
   has_secure_password
   has_secure_password :recovery_password, validations: false
 
