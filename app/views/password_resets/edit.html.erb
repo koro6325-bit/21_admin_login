@@ -1,0 +1,21 @@
+<% content_for(:title, t('.title')) %>
+<div class="container">
+  <div class="row">
+    <div class=" col-md-10 col-lg-8 mx-auto">
+      <h1><%= t('.title') %></h1>
+      <%= form_with model: @user,url: password_reset_path(@token), method: :patch do |f| %>
+        <div class="mb-3">
+          <%= f.label :password %>
+          <%= f.password_field :password, class: "form-control" %>
+        </div>
+        <div class="mb-3">
+          <%= f.label :password_confirmation, User.human_attribute_name(:password_confirmation), class: "form-label" %>
+          <%= f.password_field :password_confirmation, class: "form-control" %>
+        </div>
+        <%= f.submit '更新', class: "btn btn-primary" %>
+      <% end %>
+      <div class='text-center'>
+      </div>
+    </div>
+  </div>
+</div>
