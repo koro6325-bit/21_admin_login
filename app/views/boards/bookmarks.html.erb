@@ -9,8 +9,8 @@
   <div class="row">									
     <div class="col-12">									
       <div class="row">									
-        <% if @bookmark_boards.present? %>									
-          <%= render @bookmark_boards %>									
+        <% if @boards.present? %>									
+          <%= render @boards %>									
         <% else %>									
           <p><%= t('.no_result') %></p>									
         <% end %>									
@@ -18,5 +18,6 @@
     </div>									
   </div>									
 </div>		
-<%= paginate @bookmark_boards, theme: 'bootstrap-5' %>
+<%= paginate @boards, theme: 'bootstrap-5' %>
+
 

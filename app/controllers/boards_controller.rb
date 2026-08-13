@@ -48,7 +48,7 @@ class BoardsController < ApplicationController
   def bookmarks
   # current_user.bookmark_boards に修正（※アソシエーション名に合わせてください）
    @q = current_user.bookmark_boards.ransack(params[:q])
-   @bookmark_boards = @q.result(distinct: true).page(params[:page]).per(20)
+   @boards = @q.result(distinct: true).page(params[:page]).per(20)
   end
 
 

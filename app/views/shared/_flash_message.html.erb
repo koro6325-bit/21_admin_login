@@ -1,5 +1,13 @@
 <% flash.each do |message_type, message| %>
-  <div class="alert alert-<%= message_type %>">
+  <%
+    # RailsのキーをBootstrapのクラス名にマッピング
+    bootstrap_class = case message_type.to_s
+                      when 'notice', 'success' then 'success'
+                      when 'alert', 'danger'   then 'danger'
+                      else message_type.to_s
+                      end
+  %>
+  <div class="alert alert-<%= bootstrap_class %>">
     <%= message %>
   </div>
 <% end %>
